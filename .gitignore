@@ -1,0 +1,7 @@
+node_modules/
+.env
+*.log
+backend/uploads/products/*
+!backend/uploads/products/.gitkeep
+coverage/
+.DS_Store

@@ -1,0 +1,42 @@
+{
+  "name": "haat-ecommerce",
+  "version": "1.0.0",
+  "description": "E-Mart - a full-stack e-commerce marketplace (HTML/CSS/JS + Node/Express + MongoDB)",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "seed": "node backend/scripts/seed.js",
+    "seed:reset": "node backend/scripts/seed.js --reset",
+    "create-admin": "node backend/scripts/createAdmin.js",
+    "update-images": "node backend/scripts/updateImages.js",
+    "test": "jest --runInBand",
+    "check": "node scripts/check-syntax.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.7",
+    "express": "^4.22.3",
+    "express-rate-limit": "^8.7.1",
+    "helmet": "^8.3.0",
+    "joi": "^18.2.9",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.11.1",
+    "morgan": "^1.12.1",
+    "multer": "^2.4.0",
+    "nodemailer": "^10.1.0",
+    "razorpay": "^2.9.8"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.3.1"
+  }
+}
