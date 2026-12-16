@@ -8,22 +8,13 @@ const root = document.getElementById('home-root');
 
 const heroSlide = (b, i) => html`
   <div class="hero__slide ${i === 0 ? 'is-active' : ''}" style="--hero-bg:${/^#[0-9a-f]{6}$/i.test(b.bgColor) ? b.bgColor : '#0e6f78'}" data-slide="${i}" ${i === 0 ? '' : raw('aria-hidden="true"')}>
-    <div class="container hero__inner">
+    <div class="hero__inner">
       <div class="hero__text">
-        <span class="hero__eyebrow"><span class="hero__eyebrow-dot" aria-hidden="true"></span>Featured Offer</span>
         <h2>${b.title}</h2>
         ${b.subtitle ? html`<p>${b.subtitle}</p>` : ''}
-        <div class="hero__actions">
-          <a class="btn btn--accent btn--lg hero__cta" href="${b.linkUrl}">${b.ctaText} <span aria-hidden="true">→</span></a>
-          <a class="hero__link" href="/pages/offers.html">View all deals</a>
-        </div>
-        <div class="hero__meta">
-          <span>✓ Free delivery ₹499+</span>
-          <span>✓ Secure Razorpay & COD</span>
-          <span>✓ Easy 7-day returns</span>
-        </div>
+        <a class="btn btn--primary btn--lg hero__cta" href="${b.linkUrl}">${b.ctaText}</a>
       </div>
-      ${b.imageUrl ? html`<div class="hero__art"><div class="hero__art-glow" aria-hidden="true"></div><div class="hero__art-frame"><img src="${b.imageUrl}" alt="" ${i === 0 ? '' : 'loading="lazy"'}></div></div>` : ''}
+      ${b.imageUrl ? html`<div class="hero__art"><img src="${b.imageUrl}" alt="" ${i === 0 ? '' : 'loading="lazy"'}></div>` : ''}
     </div>
   </div>`;
 
@@ -52,7 +43,9 @@ const section = (id, title, link) => html`<section class="section container" id=
 async function init() {
   await initLayout();
   mount(root, html`
-    <section class="hero" aria-label="Featured offers" id="hero"><div class="hero__slides"><div class="skeleton" style="height:420px;background:#0e6f78"></div></div></section>
+    <section class="hero container" aria-label="Featured offers" id="hero">
+      <div class="hero__slides"><div class="skeleton" style="height:360px;border-radius:20px"></div></div>
+    </section>
 
     <section class="section container" aria-labelledby="cats-h"><div class="section__head"><h2 id="cats-h">Shop by category</h2></div><div class="cat-grid" id="cat-grid"></div></section>
     <section class="section container hidden" id="coupons" aria-labelledby="coupons-h"><div class="section__head"><h2 id="coupons-h">Offers for you</h2></div><div class="coupon-strip" id="coupon-strip"></div></section>
@@ -76,7 +69,7 @@ async function init() {
   // Categories
   get('/categories').then(({ data }) => {
     mount(document.getElementById('cat-grid'), html`${data.categories.map((c) => html`<a class="cat-tile" href="/pages/products.html?category=${c.slug}"><span class="cat-tile__icon" aria-hidden="true">${c.icon}</span>${c.name}<small>${c.productCount} items</small></a>`)}`);
-  }).catch(() => {});
+  }).catch(() => { });
 
   // Coupons
   get('/coupons/available').then(({ data }) => {
@@ -85,7 +78,7 @@ async function init() {
     document.getElementById('coupons').classList.remove('hidden');
     mount(strip, html`${data.coupons.map(couponTicket)}`);
     attachCouponCopyHandler(strip);
-  }).catch(() => {});
+  }).catch(() => { });
 
   // Product sections
   get('/products/home').then(({ data }) => {
@@ -100,7 +93,7 @@ async function init() {
       if (!data.items.length) return;
       document.getElementById('recent').classList.remove('hidden');
       mount(document.querySelector('#recent [data-body]'), productGrid(data.items));
-    }).catch(() => {});
+    }).catch(() => { });
   }
 
   const nlForm = document.getElementById('newsletter-form');
